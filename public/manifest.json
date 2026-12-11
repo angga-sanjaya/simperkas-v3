@@ -1,0 +1,31 @@
+{
+  "name": "SIMPERKAS V3",
+  "short_name": "SIMPERKAS",
+  "description": "Sistem Inventaris & Peminjaman Perkakas",
+  "start_url": "/simperkas_v3/public/",
+  "scope": "/simperkas_v3/public/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0f172a",
+  "theme_color": "#14b8a6",
+  "icons": [
+    {
+      "src": "/simperkas_v3/public/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/simperkas_v3/public/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/simperkas_v3/public/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

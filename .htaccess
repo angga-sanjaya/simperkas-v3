@@ -1,0 +1,32 @@
+# ----------------------------------------------------------------------
+# SIMPERKAS V3 — Root Hardening (document root Apache saat ini = htdocs/)
+# ----------------------------------------------------------------------
+# Desain sebenarnya: document root WAJIB = public/ (liat TC168 / S-01).
+# Selama document root masih berada di folder proyek (XAMPP lokal), file
+# ini menjadi lapis pertahanan tambahan menutup kebocoran .env/composer
+# dan directory listing. Pada deployment produksi, arahkan DocumentRoot
+# ke public/ DAN tetap pertahankan file ini sebagai defense-in-depth.
+# ----------------------------------------------------------------------
+
+# 1) Nonaktifkan directory listing di seluruh subtree proyek.
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # 2) Blokir akses langsung ke folder non-publik, dependensi & framework.
+    RewriteRule ^(vendor|app|tests|node_modules|resources|writable|build)(/|$) - [F,L]
+
+    # 3) Blokir semua dotfile/dotfolder (termasuk .env, .git, .opencode, .gitignore).
+    RewriteRule (^|/)\. - [F,L]
+</IfModule>
+
+# 4) Blokir file sensitif di root proyek (lapis kedua, selain rewrite rule).
+<FilesMatch "^(\.env|composer\.json|composer\.lock|package\.json|package-lock\.json|phpunit\.dist\.xml|tailwind\.config\.js|preload\.php|spark|builds|env|README\.md|LICENSE|AGENTS\.md)$">
+    <IfModule authz_core_module>
+        Require all denied
+    </IfModule>
+    <IfModule !authz_core_module>
+        Deny from all
+    </IfModule>
+</FilesMatch>

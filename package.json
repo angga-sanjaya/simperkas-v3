@@ -1,0 +1,13 @@
+{
+  "name": "simperkas-v3",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SIMPERKAS V3 - CodeIgniter 4 + Tailwind CSS",
+  "scripts": {
+    "build:css": "tailwindcss -i ./resources/css/app.css -o ./public/css/app.css --minify",
+    "watch:css": "tailwindcss -i ./resources/css/app.css -o ./public/css/app.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.14"
+  }
+}
